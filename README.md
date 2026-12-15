@@ -1,5 +1,8 @@
 # Harborline modeling factory
 
+Standalone dbt project: [TextQLLabs/harborline-dbt](https://github.com/TextQLLabs/harborline-dbt).
+Extracted from `bshi-lab/harborline_dbt` with its project history preserved.
+
 Six dbt reference models turn synthetic insurance claims and payments into a
 claim fact and a monthly mart. The demo then extends these patterns to a new
 extract, using the existing SQL, tests, and model descriptions as its reference.
@@ -38,9 +41,11 @@ past reserve snapshots, cash flow by payment month, or an earned-premium loss ra
 
 ## Local setup
 
-Use Python 3.12 or 3.13. Run these commands inside `harborline_dbt`:
+Use Python 3.12 or 3.13. Clone the repository and run dbt from its root:
 
 ```bash
+git clone https://github.com/TextQLLabs/harborline-dbt.git
+cd harborline-dbt
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -100,3 +105,11 @@ on BigQuery; parsing or compiling alone does not prove their results.
 There is deliberately no incremental reference model yet. The new daily/CDC
 inputs require an inspected update key, ordering, and delete contract first.
 Read [the factory workflow](docs/factory_workflow.md) for the demo sequence.
+
+## Ontology attachment
+
+Attach `https://github.com/TextQLLabs/harborline-dbt.git` on branch `main`.
+The dbt project, models, tests, and documentation are at the repository root.
+[`ANA.md`](ANA.md) directs Ana to the source schema and factory workflow.
+Connecting the repository provides modeling context; running the models still
+requires the BigQuery setup above.
